@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Scraper Dashboard</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Scraping con cookies</p>
+        <h1>Instagram Post Scraper</h1>
+        <p class="hero-text">
+          Extrae hasta 10 publicaciones de un perfil de Instagram usando Playwright,
+          cookies y un panel moderno para visualizar resultados de forma clara.
+        </p>
+      </div>
+      <div class="hero-badge">
+        <span>Instagram</span>
+        <span>Scrapy</span>
+        <span>Playwright</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2>Extraer publicaciones</h2>
+          <p>Ingresa la URL del perfil y el sistema traerá hasta 10 publicaciones.</p>
+        </div>
+
+        <form id="crawl-form" class="form-grid">
+          <div class="field">
+            <label for="profile_url">Perfil URL</label>
+            <input
+              id="profile_url"
+              name="profile_url"
+              type="url"
+              placeholder="https://www.instagram.com/michaelstevem/"
+              required
+            />
+          </div>
+
+          <div class="field small-field">
+            <label for="limit">Límite</label>
+            <input id="limit" name="limit" type="number" min="1" max="10" value="10" required />
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-crawl">Extraer</button>
+            <button type="button" class="btn btn-secondary" id="btn-refresh">Recargar</button>
+          </div>
+        </form>
+
+        <div id="status-box" class="status-box status-neutral">
+          Esperando acción del usuario.
+        </div>
+      </section>
+
+      <section class="panel kpi-panel">
+        <div class="panel-header">
+          <h2>Resumen</h2>
+          <p>Métricas rápidas del scraping actual.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Publicaciones</span>
+            <strong id="kpi-posts">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Likes totales</span>
+            <strong id="kpi-likes">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Comentarios totales</span>
+            <strong id="kpi-comments">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Perfil</span>
+            <strong id="kpi-profile">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-header">
+          <h2>Publicaciones extraídas</h2>
+          <p>Vista organizada de cada publicación encontrada.</p>
+        </div>
+
+        <div id="empty-state" class="empty-state">Aún no hay publicaciones cargadas.</div>
+        <div id="posts-container" class="posts-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
